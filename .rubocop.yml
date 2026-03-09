@@ -1,0 +1,20 @@
+plugins:
+  - rubocop-hotstepper
+  - rubocop-factory_bot
+  - rubocop-performance
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-rspec_rails
+inherit_gem:
+  rubocop-hotstepper: conf/standards.yml
+
+Lint/EmptyBlock:
+  Exclude:
+    - config/routes.rb
+    - "spec/**/*"
+
+RSpec/DescribeClass:
+  Enabled: false
+
+Style/ClassEqualityComparison:
+  Enabled: false

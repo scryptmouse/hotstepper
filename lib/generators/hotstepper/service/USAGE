@@ -1,0 +1,17 @@
+Description:
+    Create a service and operation pair using Hotstepper conventions.
+
+    The operation class will be a Hotstepper::Operation that
+    forwards all arguments passed to `#call` on to the wrapped
+    service, and then calls the service instance's own `#call` method.
+
+    The service will inherit from `Hotstepper::Service` by default,
+    and execute its defined steps with the ability to halt execution
+    based on the monadic result of each step.
+
+Example:
+    bin/rails generate hotstepper:service Some::Namespace Create Creator
+
+    This will create:
+        app/operations/some/namespace/create.rb
+        app/services/some/namespace/creator.rb

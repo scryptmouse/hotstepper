@@ -1,0 +1,5 @@
+<%- nest_under_namespace do -%>
+module <%= types.name %>
+  extend Hotstepper::Types
+end
+<%- end -%>

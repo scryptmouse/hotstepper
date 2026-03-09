@@ -1,0 +1,39 @@
+# frozen_string_literal: true
+
+<%- nest_under_namespace do -%>
+<%- if abstract? -%>
+# @abstract
+<%- end -%>
+<%- unless skip_operation? -%>
+# @see <%= operation.full_name %>
+<%- end -%>
+class <%= service.name %> < <%= parent_service_class %>
+<%- unless skip_service_implementation? -%>
+  include Dry::Initializer[undefined: false].define -> do
+  end
+
+  # @return [Dry::Monads::Result]
+  def call
+    run_callbacks :execute do
+    <%- steps.each do |step| -%>
+      yield <%= step.name! %>
+    <%- end -%>
+    end
+
+    Success()
+  end
+<%- end -%>
+<%- steps.each do |step| -%>
+<%- unless skip_service_implementation? && step.index == 0 -%>
+
+<%- end -%>
+<%- if step.abstract? -%>
+  step! <%= step.name.inspect %>
+<%- else -%>
+  step! def <%= step.name %>
+    Success()
+  end
+<%- end -%>
+<%- end -%>
+end
+<%- end -%>
