@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+
+<%- nest_under_namespace do -%>
+# @see <%= service.full_name %>
+# @!method call
+#   @return [Dry::Monads::Result]
+class <%= operation.name %> < Hotstepper::Operation
+  wraps_service! ::<%= service.full_name %><%- if use_dry_matcher? -%>, with_matcher: true<%- end %>
+end
+<%- end -%>

@@ -1,0 +1,70 @@
+# custom predicates implemented for dry-logic
+# we can't use YAML aliases because psych requires it to be turned on somewhere else
+# than the Rails engine.
+en:
+  dry_schema:
+    errors:
+      any_uuid?: "must be a UUID"
+
+      email?: "must be an email"
+
+      global_id?: "must be a GlobalID"
+
+      global_id_uri?: "must be a GlobalID URI"
+
+      has_model_name?: "must be a named ActiveModel object"
+
+      http_uri?: "must be a valid HTTP or HTTPS url"
+
+      https_uri?: "must be a valid HTTPS url"
+
+      instance_named?: "must be an instance of %{instance_name}"
+
+      model?: "must be a model"
+
+      model_class?: "must be a model class"
+
+      model_class_list?: "must be an array of model classes"
+
+      model_list?: "must be an array of models"
+
+      model_named?: "must be a model of type %{model_name}"
+
+      rails_blank?: "must be blank"
+
+      rails_present?: "cannot be blank"
+
+      uri?: "must be a valid URI"
+  dry_validation:
+    errors:
+      any_uuid?: "must be a UUID"
+
+      email?: "must be an email"
+
+      global_id?: "must be a GlobalID"
+
+      global_id_uri?: "must be a GlobalID URI"
+
+      has_model_name?: "must be a named ActiveModel object"
+
+      http_uri?: "must be a valid HTTP or HTTPS url"
+
+      https_uri?: "must be a valid HTTPS url"
+
+      instance_named?: "must be an instance of %{instance_name}"
+
+      model?: "must be a model"
+
+      model_class?: "must be a model class"
+
+      model_class_list?: "must be an array of model classes"
+
+      model_list?: "must be an array of models"
+
+      model_named?: "must be a model of type %{model_name}"
+
+      rails_blank?: "must be blank"
+
+      rails_present?: "cannot be blank"
+
+      uri?: "must be a valid URI"

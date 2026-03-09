@@ -1,0 +1,14 @@
+---
+en:
+  activemodel:
+    errors:
+      models:
+        hotstepper/support/generators/step_definition:
+          attributes:
+            name:
+              invalid: "must be all lowercase, starts with a letter, and can only contain letters, numbers, and underscores"
+  errors:
+    messages:
+      duplicate_items:
+        one: "has a duplicate item"
+        other: "has %{count} duplicate items"
