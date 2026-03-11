@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Hotstepper
-  class TypesGenerator < Rails::Generators::Base
+  class TypespaceGenerator < Rails::Generators::Base
     include Hotstepper::Support::Generators::Common
     include Hotstepper::Support::Generators::Namespaced
 

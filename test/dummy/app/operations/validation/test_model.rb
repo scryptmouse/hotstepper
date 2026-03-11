@@ -3,7 +3,7 @@
 module Validation
   class TestModel < Dry::Validation::Contract
     params do
-      required(:model).value(Hotstepper::Types.ModelInstance("Widget")) { rails_present? & model? }
+      required(:model).value(Hotstepper::Support::Types.ModelInstance("Widget")) { rails_present? & model? }
     end
   end
 end

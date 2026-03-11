@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require "generators/hotstepper/types/types_generator"
+require "generators/hotstepper/typespace/typespace_generator"
 
-RSpec.describe Hotstepper::TypesGenerator, type: :generator do
+RSpec.describe Hotstepper::TypespaceGenerator, type: :generator do
   destination File.expand_path("../../tmp", __dir__)
 
   before { prepare_destination }
@@ -25,7 +25,7 @@ RSpec.describe Hotstepper::TypesGenerator, type: :generator do
                     contains "    module Baz\n"
                     contains "      module Quux\n"
                     contains "        module Types\n"
-                    contains "          extend Hotstepper::Types\n"
+                    contains "          extend Hotstepper::Typespace\n"
                   end
                 end
               end

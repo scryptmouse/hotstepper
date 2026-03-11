@@ -5,15 +5,27 @@ module Hotstepper
   # helper methods that build on what `dry-types` provides out of the box.
   #
   # @note Unlike `Dry.Types`, this should be `extended` rather than `included`.
-  module Types
+  module Typespace
     include Dry.Types
 
-    # @return [Dry::Types::Type(String)]
-    Email = String.constrained(email: true)
+    # @return [Module] A memoized version of the `Dry.Types` module, which
+    #   is stored to avoid needing to compile a new set of types with every
+    #   new typespace.
+    CORE_TYPES = Dry.Types
 
-    # An interface type that matches anything that responds to `#call`.
-    # @return [Dry::Types::Type(#call)]
-    Operation = Any.constrained(respond_to: :call)
+    private_constant :CORE_TYPES
+
+    # @api private
+    module CommonTypes
+      # @return [Dry::Types::Type(String)]
+      Email = CORE_TYPES::String.constrained(email: true)
+
+      # An interface type that matches anything that responds to `#call`.
+      # @return [Dry::Types::Type(#call)]
+      Operation = CORE_TYPES::Any.constrained(respond_to: :call)
+    end
+
+    include CommonTypes
 
     # @return [Dry::Types::Type(Pathname)]
     Pathname = Instance(Pathname).constructor do |input|
@@ -36,12 +48,11 @@ module Hotstepper
       #   # An interface type that matches anything that responds to `#call`.
       #   Operation = Dry::Types["any"].constrained(respond_to: :call)
       def extended(mod)
-        mod.include Dry.Types
+        mod.include CORE_TYPES
+        mod.include CommonTypes
         mod.include ::Hotstepper::Patterns
       end
     end
-
-    module_function
 
     # Create a type that matches an exact class or one of its subclasses.
     #
@@ -91,5 +102,7 @@ module Hotstepper
     # @param [String] model_named
     # @return [Dry::Types::Constrained]
     def ModelInstance(model_named) = Instance(ActiveRecord::Base).constrained(model_named:)
+
+    extend self
   end
 end

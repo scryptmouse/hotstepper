@@ -4,7 +4,7 @@ module Testing
   # @see Testing::TestCallbacks
   class CallbacksTester < Hotstepper::Service
     include Dry::Initializer[undefined: false].define -> do
-      param :callable, Hotstepper::Types::Operation
+      param :callable, Hotstepper::Support::Types::Operation
     end
 
     # @return [Dry::Monads::Result]

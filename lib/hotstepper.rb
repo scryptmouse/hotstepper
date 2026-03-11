@@ -35,6 +35,7 @@ module Hotstepper
 end
 
 require_relative "../app/validators/unique_items_validator"
+require "hotstepper/typespace"
 require "hotstepper/monadic"
 require "hotstepper/support/types"
 require "hotstepper/operation"

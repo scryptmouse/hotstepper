@@ -38,7 +38,7 @@ module Hotstepper
 
         const_set :List, list
 
-        subclass = Hotstepper::Types.Implements(self)
+        subclass = Hotstepper::Support::Types.Implements(self)
 
         const_set :Subclass, subclass
       end

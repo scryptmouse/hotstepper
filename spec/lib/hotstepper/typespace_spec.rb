@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Hotstepper::Types do
+RSpec.describe Hotstepper::Typespace do
   describe ".ClassOrSubclass" do
     let(:type) { described_class.ClassOrSubclass(String) }
 

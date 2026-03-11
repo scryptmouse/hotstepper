@@ -8,7 +8,7 @@ module Hotstepper
     #
     # @api private
     module Types
-      include Dry.Types
+      extend Hotstepper::Typespace
 
       ServiceClass = Class
 

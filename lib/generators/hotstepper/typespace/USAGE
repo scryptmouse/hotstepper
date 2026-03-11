@@ -1,0 +1,8 @@
+Description:
+    Generate a typespace within a namespace for a subdivision of the application.
+
+Example:
+    bin/rails generate typespace Things
+
+    This will create:
+        app/services/things/types.rb
