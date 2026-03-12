@@ -16,17 +16,28 @@ module Hotstepper
           has_association_for?(name) { _1.klass == model_klass }
         end
 
+        # Delegate a scope to an association.
+        #
+        # * For `has_many` associations, it will use a subquery to filter
+        #   the parent model by the associated records matching the delegated scope.
+        #   This avoids the cartesian issue with joining against many child records.
+        # * For `has_one` and `belongs_to` associations, it will use an `INNER JOIN`
+        #   and merge the delegated scope directly.
         # @param [Symbol] name
         # @param [Symbol] association_name
         # @param [Symbol] target_name
         # @return [void]
         def delegate_scope!(name, association_name, target_name: name)
-          scope_definition = ->(input) do
+          scope_definition = ->(*args, **kwargs) do
             association = reflect_on_association(association_name)
 
-            delegated = association.klass.public_send(target_name, input)
+            delegated = association.klass.public_send(target_name, *args, **kwargs)
 
-            joins(association_name).merge(delegated)
+            if association.has_one? || association.belongs_to?
+              joins(association_name).merge(delegated)
+            else
+              where(id: delegated.select(association.foreign_key))
+            end
           end
 
           scope name, scope_definition

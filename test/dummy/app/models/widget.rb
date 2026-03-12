@@ -13,6 +13,8 @@ class Widget < ApplicationRecord
 
   scope :by_name_order, ->(dir = :asc) { lazily_order(:name, dir) }
 
+  delegate_scope! :by_tag_name, :widget_tags
+
   define_simple_lookups! :name
 
   monadic_operation! def test_monadic_operation(value)

@@ -18,6 +18,13 @@ RSpec.describe Hotstepper::Models::AssociationHelpers do
     it "delegates scopes to the associated model" do
       expect(Whatsit.lookup_by_name(widget.name)).to include whatsits.first
     end
+
+    it "delegates has_many scopes without duplicating records" do
+      # sanity check
+      expect(WidgetTag.by_tag_name("foo", "bar").where(widget:).count).to eq 2
+
+      expect(Widget.by_tag_name("foo", "bar").where(id: widget.id).count).to eq 1
+    end
   end
 
   describe "readonly association scopes" do
