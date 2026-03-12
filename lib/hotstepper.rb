@@ -8,6 +8,12 @@ module Hotstepper
   # @abstract
   class Error < StandardError; end
 
+  class MissingDatabaseConnectionClassError < Error
+    def initialize
+      super("Database connection class not configured. Please set `Hotstepper.config.db.connection_class` to your application's database connection class, e.g. `ActiveRecord::Base`.")
+    end
+  end
+
   # Raised when the common container is not configured.
   class MissingCommonContainerError < Error
     def initialize
@@ -31,6 +37,10 @@ module Hotstepper
 
   setting :common do
     setting :container
+  end
+
+  setting :db do
+    setting :connection_class, default: ActiveRecord::Base, constructor: ->(klass) { ::Hotstepper::Support::Types::DatabaseConnectionClass[klass] }
   end
 end
 

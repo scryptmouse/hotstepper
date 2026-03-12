@@ -6,6 +6,7 @@ require "active_model/callbacks"
 require "active_model/model"
 require "active_model/naming"
 require "active_model/validations"
+require "active_record"
 
 require "dry/auto_inject"
 require "dry/configurable"

@@ -20,6 +20,10 @@ module Hotstepper
 
         include Hotstepper::Models::Model
       end
+
+      if defined?(ApplicationRecord)
+        Hotstepper.config.db.connection_class = ApplicationRecord
+      end
     end
 
     # Wire up the `Hotstepper::Common` infrastructure.

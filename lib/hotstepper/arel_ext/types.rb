@@ -4,7 +4,7 @@ module Hotstepper
   module ArelExt
     # A module for custom types used when matching Arel expressions.
     module Types
-      include Dry.Types
+      extend Hotstepper::Typespace
 
       # @return [Array] An array of at least two elements of any type.
       ManyArray = Array.of(Any).constrained(min_size: 2)
@@ -26,6 +26,12 @@ module Hotstepper
       end
 
       ToSQL = Interface(:to_sql)
+
+      ValueSelectCasts = Hash.map(Coercible::Symbol, Coercible::Symbol)
+
+      ValueSelectValue = Hash.map(Coercible::Symbol, Any).constrained(min_size: 1)
+
+      ValueSelectValues = Array.of(ValueSelectValue)
     end
   end
 end
