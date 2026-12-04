@@ -232,7 +232,7 @@ GEM
     parser (3.3.10.2)
       ast (~> 2.4.1)
       racc
-    pathname (0.4.0)
+    pathname (0.5.0)
     pg (1.6.3-arm64-darwin)
     pg (1.6.3-x86_64-linux)
     positioning (0.4.7)
